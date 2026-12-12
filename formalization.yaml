@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "Rado’s boundedness conjecture fails in 32 variables"
+  description: >-
+    The minimum number of colours needed to avoid positive monochromatic
+    solutions is unbounded among homogeneous equations in 32 variables
+    whose integer coefficients have no nonempty zero subsum.
+  authors: ["Lynn Hughes"]
+  responsible_maintainers: ["Lynn Hughes"]
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B75"]
+sources:
+  - title: "Unbounded avoiding colour counts for 32-variable equations"
+    type: "original-proof"
+    relationship: "other"
+    location: "Solution.lean, Green21.unbounded_32 and Green21.not_green_21"
+    note: "The counterexample family and its proof are presented in this Lean development."
+  - title: "100 open problems"
+    authors: ["Ben Green"]
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "problem collection"
+    location: "Problem 21"
+    relationship: "background"
+    note: "Source of the boundedness question."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/GreensOpenProblems/21.lean"
+    relationship: "adapts"
+    note: "The two definitions are reproduced under Apache-2.0. The headline theorem negates Green21.green_21."
+status:
+  scope: >-
+    Both claims are unconditional. The arity is fixed at 32 and the coefficients
+    vary with the proposed colour bound. Minimal failing arity is outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Parallel proof development in Lean with Mathlib and local kernel checks."
+      prompting_notes: "Formalize a negative answer to Green 21 and verify the negated upstream statement."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Windows machine for Lean checks"
+  spend_usd: "not tracked"
+  notes: >-
+    Lynn Hughes directed the project. Codex agents developed and integrated
+    the Lean proofs, adapted them to Lean 4.35.0 and prepared the repository.
+fidelity:
+  divergences: >-
+    The positive conjecture is negated. The definition uses positive integer
+    solutions with repetitions allowed. The extra theorem fixes the arity at 32.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Checked against the pinned Formal Conjectures definitions. No independent human review is claimed."
+alignment:
+  namespace: "Green21"
+  statements:
+    - source: "Fixed-arity construction"
+      lean: "Green21.unbounded_32"
+      module: "Solution"
+      status: "proved"
+    - source: "Negation of Green’s Problem 21"
+      lean: "Green21.not_green_21"
+      module: "Solution"
+      status: "proved"
